@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+        table{
+            width: 300px;
+            margin-right: 40px;   
+        }
+        th{
+            background-color: #4CAF50;
+            color: #fff;
+            font-size: 1.3rem;
+            padding: 15px 25px;
+            border-radius: 5px 5px 0 0;
+        }
+        td{
+            padding: 15px 25px;
+            font-size: 1rem;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+        tr:hover{
+            background-color: #ffedc2;
+        }
+        tr:last-child td{
+            border-bottom: none;
+        }
+        .fruit-display{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #fruit-image{
+            width: 1000px;
+            height: 750px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: 0.5s;
+        }
+        #fruit-image:hover{
+            scale: 1.05;
+        }
+        #fruit_price{
+         background-color: #007BFF;
+         color: #fff;
+         padding: 10px 20px;
+         border-radius: 10px;
+         font-weight: bold;
+         font-size: 1.2rem;
+         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);    
+         transition: 0.5s;
+        }
+        #fruit_price:hover{
+            background-color: #0056b3;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+            <tr onclick="displayFruit('olma.png','50000 sum')">
+                <td>1</td>
+                <td>Apple</td>
+            </tr>
+            <tr onclick="displayFruit('banan.png','12000 sum')">
+                <td>2</td>
+                <td>Banana</td>
+            </tr>
+            <tr onclick="displayFruit('chery.png','15000 sum')">
+                <td>3</td>
+                <td>Cherry</td>
+            </tr>
+            <tr onclick="displayFruit('behi.png','25000 sum')">
+                <td>4</td>
+                <td>Behi</td>
+            </tr>
+            <tr onclick="displayFruit('gilos.jpg','18000 sum')">
+                <td>5</td>
+                <td>Gilos</td>
+            </tr>
+            <tr onclick="displayFruit('ananas.jpg','28000 sum')">
+                <td>6</td>
+                <td>ananas</td>
+            </tr>
+            <tr onclick="displayFruit('anor.jpeg','12500 sum')">
+                <td>7</td>
+                <td>anor</td>
+            </tr>
+            <tr onclick="displayFruit('anjir.png','8000 sum')">
+                <td>8</td>
+                <td>anjir</td>
+            </tr>
+        </table>
+        <div class="fruit-display">
+            <img src="./olma.png" alt="" id="fruit-image">
+            <div id="fruit_price">Narxi:50000 sum</div>
+        </div>
+    </div>
+    <script>
+        function displayFruit(IMG_src,price){
+            document.querySelector("#fruit-image").src=IMG_src;
+            document.querySelector("#fruit_price").textContent=price
+        }
+    </script>
+</body>
+
+</html>
